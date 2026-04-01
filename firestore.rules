@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /surveyResponses/{document=**} {
+      allow create: if request.resource.data.keys().hasAll([
+        'participantType',
+        'ageGroup',
+        'contactMethod',
+        'painPoint',
+        'frequency',
+        'desiredFeatures',
+        'devicePreference',
+        'submittedAt'
+      ])
+      && request.resource.data.desiredFeatures is list
+      && request.resource.data.desiredFeatures.size() > 0;
+
+      allow read, update, delete: if false;
+    }
+  }
+}
